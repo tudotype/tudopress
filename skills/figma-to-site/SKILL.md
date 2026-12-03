@@ -5,7 +5,7 @@ description: Builds a friend's or client's WordPress site in WordPress Studio fr
 
 # Figma to site
 
-KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. Read `KIT/PLAYBOOK.md` and `KIT/docs/design-basics.md` first. If the private skill `/tudotype:design-review` is installed, use it in "set the rules" mode at step 3 and in review mode at step 8; otherwise apply `design-basics.md`.
+KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). Read `KIT/PLAYBOOK.md` and `KIT/docs/design-basics.md` first. If the private skill `/tudotype:design-review` is installed, use it in "set the rules" mode at step 3 and in review mode at step 8; otherwise apply `design-basics.md`.
 
 "80–90 % done" means: every page built from Figma with real text and images, the design system in `theme.json`, menus, the owner's dashboard set up, checks passing. What's left for the owner: final copy tweaks, missing images, their account, plan, domain and the publish button.
 

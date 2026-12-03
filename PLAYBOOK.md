@@ -89,6 +89,7 @@ On by default in the helper plugin, each one a checkbox in Settings → TudoPres
 
 ## 8. Moving an existing site
 
+- **Redesigning a site that stays where it is:** `/tudopress:redesign`. Pull it into Studio, build the new theme beside the old one, send the theme up as files and replay database changes by hand. The old theme stays installed as the way back.
 - **From another website (Squarespace, Wix, an old WordPress):** `studio create --from <url>` imports a static capture into a new Studio site through the Static Site Importer. Good for content; expect to rebuild the design with the kit's theme.
 - **High-fidelity rebuild:** Team51's `html-to-block-theme` plugin (see [docs/sources.md](docs/sources.md)) mirrors a live site and rebuilds it as a block theme to their standards. Slow and thorough; worth it when the friend loves their current design.
 - **Old WordPress sites on WordPress.com that are disconnected:** the Wayback Machine keeps most pages (`curl` with `id_` snapshots gives the original HTML).

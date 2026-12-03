@@ -5,7 +5,7 @@ description: Audits how easy a WordPress site's admin and editor are for a non-t
 
 # Back-office audit
 
-Read-only: never change the site during the audit. KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. The criteria are `KIT/docs/backoffice-for-humans.md`; read it first.
+Read-only: never change the site during the audit. KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). The criteria are `KIT/docs/backoffice-for-humans.md`; read it first.
 
 ## Inputs
 

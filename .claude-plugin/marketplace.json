@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "tudopress",
-      "source": "./plugins/tudopress",
+      "source": "./",
       "description": "Start, build, launch and hand off small WordPress sites for friends with WordPress Studio and WordPress.com."
     }
   ]

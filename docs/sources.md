@@ -33,6 +33,16 @@ A Claude Code plugin from Automattic Special Projects. Point it at a folder of s
 - Content lives in pages and the media library, not in PHP patterns.
 - A standards audit that fails the build (our `bin/check-theme.py` is a smaller cousin).
 
+## Team51 `sp-site-design-harness`
+
+https://github.com/a8cteam51/claude-code-plugins/tree/trunk/plugins/sp-site-design-harness
+
+Read on 2026-12-03. Takes whatever brand material exists (or none) to a brief, then to several HTML homepage directions, then, once one is picked, to a `DESIGN.md` and a `decisions.md`. It stops at design decisions and builds no theme.
+
+**Use it when** choosing the design is part of the job and the friend should react to real pages, not to adjectives.
+
+**How the kit meets it:** `new-site` §3 takes a `DESIGN.md` as the brief for `theme.json`; `redesign` §5 offers it as one of three routes. Not yet run with the kit.
+
 ## Ipsum
 
 https://github.com/WordPress/ipsum

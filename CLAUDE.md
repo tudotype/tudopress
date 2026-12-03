@@ -7,11 +7,11 @@ The kit João uses to build WordPress sites for friends. `README.md` says what's
 - **This repository is the template.** Sites made from it live in `~/Studio/<slug>/` with their own renamed copy of the theme. A fix that applies to every site goes here; a change for one friend goes in their site.
 - **The theme is renamed per site** by `bin/new-site.sh` (one pass: `tudopress_` → prefix, `tudopress` → slug, `TudoPress` → site name). Keep the theme's own text free of those words except as identifiers, or a rename garbles it.
 - **The helper plugin isn't renamed**: it's one plugin on every site, updated by copying the new version over.
-- After any change to `theme/`: `bin/check-theme.py theme/tudopress` must print `CHECK_OK`, and every template, part and pattern must parse as valid blocks in the editor (snippet in `plugins/tudopress/skills/new-site/SKILL.md` §6). Test on a throwaway Studio site, never on a friend's.
+- After any change to `theme/`: `bin/check-theme.py theme/tudopress` must print `CHECK_OK`, and every template, part and pattern must parse as valid blocks in the editor (snippet in `skills/new-site/SKILL.md` §6). Test on a throwaway Studio site, never on a friend's.
 - After any change to `plugin/`: `php -l` on every file (`~/.studio/php-bin/*/php -l`), then load wp-admin as a builder and as a non-builder.
 - Block markup follows Gutenberg's serialization exactly (one delimiter per line, a blank line between siblings, the wrapper element on the opening line of its first child). No HTML comments inside block markup. Every group has `metadata.name`.
 - PHP follows the WordPress coding standards, tabs, everything escaped at output. Plain JS with `wp.*` globals: no build step, ever.
-- Skills in `plugins/tudopress/skills/`. Bump `plugins/tudopress/.claude-plugin/plugin.json` version on every skill change, then `claude plugin update tudopress@tudopress`.
+- Skills in `skills/`. Bump `.claude-plugin/plugin.json` version on every skill change, then `claude plugin update tudopress@tudopress`.
 - Commit only when João asks.
 
 ## Public-safe by rule

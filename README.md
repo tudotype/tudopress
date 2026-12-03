@@ -18,12 +18,13 @@ It packs what building tudotype.com taught about **back offices people can actua
 | `theme/tudopress/` | A plain block theme to copy and rename per site: everything in `theme.json`, two colour variations, a typography variation, a "Card" block style, 7 section patterns and 3 page layouts |
 | `plugin/tudopress-helper/` | The dashboard plugin, the same on every site (below) |
 | `bin/new-site.sh` | One command: a Studio site with the theme renamed, the plugin, sane settings and starter pages |
+| `bin/add-kit.sh` | Copies the renamed theme and the plugin into a site that already exists; activates nothing |
 | `bin/check-theme.py` | Checks a block theme for what breaks or confuses the editor |
 | `bin/package.sh` | Zips a site's theme and the plugin for upload to WordPress.com |
 | `bin/token-tracker.py` | What a build costs: `start` / `mark "phase"` / `report` sum the tokens of a Claude Code session (and its sub-agents) per phase and model from its own transcripts; prices are passed in, never built in |
 | `bin/contrast.py` | The WCAG contrast of every palette colour on every other, from a theme.json |
 | `bin/measure-page.js` | Paste into a browser console: typefaces, font files, sizes, colours, contrast failures, headings, empty paragraphs, tap targets… of the rendered page |
-| `plugins/tudopress/` | Claude Code skills: `new-site`, `figma-to-site`, `rental-site`, `launch`, `handoff`, `backoffice-audit` |
+| `skills/` | Claude Code skills: `new-site`, `redesign`, `figma-to-site`, `rental-site`, `launch`, `handoff`, `backoffice-audit`. The repository is itself the Claude Code plugin, so the skills find the theme, the helper plugin and the scripts wherever it is installed |
 
 ## TudoPress Helper
 
@@ -42,21 +43,29 @@ Filters: `hwh_start_tasks`, `hwh_hidden_blocks`, `hwh_launch_checks`.
 
 ## Quick start
 
-```bash
-~/Documents/Github-Repository/tudopress/bin/new-site.sh maria-ceramics "Maria Ceramics" --lang pt_PT --tz Europe/Lisbon
-```
-
-With Claude Code, install the skills once:
+With Claude Code, install the kit once (the skills bring the theme, the helper plugin and the scripts with them):
 
 ```bash
-claude plugin marketplace add ~/Documents/Github-Repository/tudopress
+claude plugin marketplace add tudotype/tudopress
 ```
 
 ```bash
 claude plugin install tudopress@tudopress
 ```
 
-Then `/tudopress:new-site`, `/tudopress:figma-to-site`, `/tudopress:rental-site`, `/tudopress:launch`, `/tudopress:handoff`, `/tudopress:backoffice-audit`.
+Then `/tudopress:new-site`, `/tudopress:redesign`, `/tudopress:figma-to-site`, `/tudopress:rental-site`, `/tudopress:launch`, `/tudopress:handoff`, `/tudopress:backoffice-audit`.
+
+Without Claude Code, clone the repository anywhere and run the script from it:
+
+```bash
+git clone https://github.com/tudotype/tudopress.git
+```
+
+```bash
+tudopress/bin/new-site.sh maria-ceramics "Maria Ceramics" --lang pt_PT --tz Europe/Lisbon
+```
+
+Working on the kit itself: `claude plugin marketplace add <path to your clone>` installs it from the clone, and `TUDOPRESS_KIT=<path>` points the skills at another copy.
 
 ## Requirements
 
@@ -64,7 +73,7 @@ WordPress Studio with its CLI (Studio → Settings → General → Studio CLI fo
 
 ## Tested
 
-2026-10-31 on a fresh Studio site (WordPress 7.1.4, PHP 8.4): every template, part and pattern parses as valid blocks in the editor; page layouts appear in "Choose a pattern" with no core patterns; nested section patterns expand on insert; the simple menu, hidden blocks, Openverse and code-editor switches, the pre-publish checklist, the settings screen, the author-archive redirect and the hidden user list all behave as described. Not yet tested: Studio Sync push to a Personal plan, the plugin on WordPress.com.
+2026-10-31 on a fresh Studio site (WordPress 7.1.4, PHP 8.4): every template, part and pattern parses as valid blocks in the editor; page layouts appear in "Choose a pattern" with no core patterns; nested section patterns expand on insert; the simple menu, hidden blocks, Openverse and code-editor switches, the pre-publish checklist, the settings screen, the author-archive redirect and the hidden user list all behave as described. Not yet tested: Studio Sync push to a Personal plan, the plugin on WordPress.com, and the `redesign` skill (written 2026-12-03 from the Studio CLI's own help; `bin/add-kit.sh` was run against a scratch folder only).
 
 ## Public and private
 

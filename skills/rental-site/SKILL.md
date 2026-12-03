@@ -7,7 +7,7 @@ description: Spins up a WordPress website for a holiday rental (a house, apartme
 
 A one-property (or few-unit) rental site: a page that makes a guest trust the place and sends them to book, with the facts, the photos and the booking links in one place the owner can edit. Local and reversible until `/tudopress:launch`.
 
-KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. Read `KIT/PLAYBOOK.md` and `KIT/docs/rental-themes.md` first. The steps below add the rental specifics; the mechanics (Studio site, images, checks, hand-over) are those of `/tudopress:new-site` and `/tudopress:figma-to-site`: follow them, don't repeat them.
+KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). Read `KIT/PLAYBOOK.md` and `KIT/docs/rental-themes.md` first. The steps below add the rental specifics; the mechanics (Studio site, images, checks, hand-over) are those of `/tudopress:new-site` and `/tudopress:figma-to-site`: follow them, don't repeat them.
 
 ## 1. Brief (one message, skip what's known)
 

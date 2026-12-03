@@ -5,7 +5,7 @@ description: Hands a finished friend's WordPress site over so they can run it al
 
 # Hand-off
 
-The goal: the friend changes a text, a photo and the menu on their own, and knows who to ask. KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. Principles: `KIT/docs/backoffice-for-humans.md`.
+The goal: the friend changes a text, a photo and the menu on their own, and knows who to ask. KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). Principles: `KIT/docs/backoffice-for-humans.md`.
 
 ## 1. Accounts
 

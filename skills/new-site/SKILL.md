@@ -7,7 +7,7 @@ description: Starts a WordPress website for a friend or small client with the Tu
 
 Takes a friend's site from brief to a local WordPress Studio site that looks like theirs, with their content in editable pages and a dashboard they can use. Everything stays local and reversible until the user decides to launch (`/tudopress:launch`).
 
-The kit lives at `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}` (call it KIT). Read `KIT/PLAYBOOK.md` once per session before building; it holds the rules this skill assumes.
+The kit lives at `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`) (call it KIT). Read `KIT/PLAYBOOK.md` once per session before building; it holds the rules this skill assumes.
 
 ## 1. Brief
 
@@ -35,11 +35,13 @@ Then set the builder's email (the user's) so the help links work:
 cd ~/Studio/<slug> && studio wp eval '$o = get_option("tudopress"); $o["builder_email"] = "<user email>"; $o["builder_name"] = "<user first name>"; update_option("tudopress", $o);'
 ```
 
-**Rebuilding an existing site instead?**
+**The site already exists and has content?** Use `/tudopress:redesign`: it works on a pulled copy and never pushes over what the owner wrote. The two notes below are for moving a site that is being replaced, not kept.
 - Content only, design new: create the site with `studio create --from <url>` in a separate folder to capture pages and images, then copy what you need into the kit site. Ask before downloading anything large.
 - Same design, faithfully: suggest Team51's `html-to-block-theme` plugin (`KIT/docs/sources.md`): it's slow and pinned to Opus 5.5 at xhigh effort; the user decides.
 
 ## 3. Design (theme.json only)
+
+**A `DESIGN.md` exists** (from Team51's `sp-site-design-harness`, Claude Design, or written by hand)? It is the brief for this step: map its colours onto the palette slugs below (say which token became which slug, and which were left out), its type scale onto `settings.typography.fontSizes`, its spacing onto `settings.spacing.spacingSizes`, its widths onto `settings.layout`. Read its `decisions.md` too, if there is one, for pages and behaviour the mock didn't show. What `theme.json` can't express goes in the report, not silently into CSS. The contrast checks below still apply: a design document can be wrong.
 
 Edit `~/Studio/<slug>/wp-content/themes/<slug>/theme.json`:
 - **Palette:** keep the slugs (`base`, `contrast`, `accent-1` … `accent-6`); change the values from the friend's logo or photos. Check contrast: `contrast` on `base` ≥ 7:1, `accent-4` (muted text) on `base` ≥ 4.5:1, button text on its background ≥ 4.5:1. Update the colour variations in `styles/colors/` so each still makes sense, or remove the ones that don't (ask first: 🔴 path).
@@ -63,7 +65,7 @@ Fill `KIT/docs/site-guide-template.md` for this site, in the friend's language, 
 ## 6. Check
 
 1. `KIT/bin/check-theme.py ~/Studio/<slug>/wp-content/themes/<slug>` → `CHECK_OK`.
-2. In the editor (browser pane, auto-login `http://localhost:<port>/studio-auto-login?redirect_to=…`), parse every template, part, pattern and page and confirm no block is invalid:
+2. No invalid blocks in any template, part, pattern or page. With Studio's MCP server registered (`claude mcp add --scope user wordpress-studio -- studio mcp`, once), run its `validate_blocks` tool on each file and each page's content. Without it, in the editor (browser pane, auto-login `http://localhost:<port>/studio-auto-login?redirect_to=…`):
    ```js
    const flat=(b,o=[])=>(b.forEach(x=>{o.push(x);flat(x.innerBlocks||[],o)}),o);
    const t=await wp.apiFetch({path:'/wp/v2/templates?context=edit&per_page=100'});

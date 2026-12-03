@@ -7,7 +7,7 @@ description: Takes a friend's local Studio site (built with the TudoPress kit) l
 
 Everything in this skill touches money, accounts or the public web. **Each outward step needs the user's explicit go**, and steps that need the friend's card or login are theirs to do; give exact click paths instead.
 
-KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. Background: `KIT/PLAYBOOK.md` §1, §7, and `KIT/docs/hosting-and-costs.md`.
+KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). Background: `KIT/PLAYBOOK.md` §1, §7, and `KIT/docs/hosting-and-costs.md`.
 
 ## 0. Ready?
 
