@@ -65,15 +65,10 @@ Fill `KIT/docs/site-guide-template.md` for this site, in the friend's language, 
 ## 6. Check
 
 1. `KIT/bin/check-theme.py ~/Studio/<slug>/wp-content/themes/<slug>` → `CHECK_OK`.
-2. No invalid blocks in any template, part, pattern or page. With Studio's MCP server registered (`claude mcp add --scope user wordpress-studio -- studio mcp`, once), run its `validate_blocks` tool on each file and each page's content. Without it, in the editor (browser pane, auto-login `http://localhost:<port>/studio-auto-login?redirect_to=…`):
-   ```js
-   const flat=(b,o=[])=>(b.forEach(x=>{o.push(x);flat(x.innerBlocks||[],o)}),o);
-   const t=await wp.apiFetch({path:'/wp/v2/templates?context=edit&per_page=100'});
-   t.map(x=>x.slug+': '+flat(wp.blocks.parse(x.content.raw)).filter(b=>b.isValid===false).map(b=>b.name))
-   ```
-   (same for `/wp/v2/template-parts`, `/wp/v2/block-patterns/patterns` → `content`, and pages → `content.raw`).
-3. Front end at 1440, 1024, 768 and 375 wide, and in a second colour variation. Look for overflow, unreadable contrast, empty image placeholders left on published pages.
-4. Dashboard → Ready to launch? Note what's still to do.
+2. `KIT/bin/validate-blocks.py ~/Studio/<slug>` → `VALID_OK`. It loads every template, part, pattern, page and post in the site's real editor through Studio's own validator and changes nothing. (Studio's `validate_blocks` tool, called directly with a file path, rewrites that file: pass content, or use the script.)
+3. `KIT/bin/check-pages.py <local address>` → `PAGES_OK`: every page answers, no broken internal link, a title, a language, a main landmark, alt on every image. Read its notes; each can be right, none should be a surprise.
+4. Front end at 1440, 1024, 768 and 375 wide, and in a second colour variation. Look for overflow, unreadable contrast, empty image placeholders left on published pages.
+5. Dashboard → Ready to launch? Note what's still to do.
 
 ## 7. Report
 

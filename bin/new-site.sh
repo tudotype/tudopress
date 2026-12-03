@@ -13,7 +13,7 @@ USAGE='usage: new-site.sh <slug> "<Site name>" [--lang xx_XX] [--tz Area/City] [
 SLUG="${1:?$USAGE}"
 NAME="${2:?$USAGE}"
 shift 2
-LANG_CODE=""; TZ_NAME="Europe/Lisbon"; WP_VERSION="auto-update"
+LANG_CODE=""; TZ_NAME="Europe/Lisbon"; WP_VERSION="latest"
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--lang) LANG_CODE="$2"; shift 2 ;;

@@ -12,7 +12,7 @@ KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was inst
 ## 0. Ready?
 
 1. Dashboard → **Ready to launch?** on the local site: every item green except "Search engines may list the site" (that's launch day).
-2. `KIT/bin/check-theme.py` → `CHECK_OK`; no invalid blocks (see `/tudopress:new-site` step 6).
+2. `KIT/bin/check-theme.py` → `CHECK_OK`, `KIT/bin/validate-blocks.py` → `VALID_OK`, `KIT/bin/check-pages.py` → `PAGES_OK` (see `/tudopress:new-site` step 6). After the launch, run `check-pages.py` again on the public address.
 3. Copy and photos approved by the friend (BRIEF.md "Copy to approve" empty). No DRAFT left on a page: `studio wp post list --post_type=page,post --s=DRAFT --fields=ID,post_title`.
 4. The friend has seen it on a phone (Studio preview).
 

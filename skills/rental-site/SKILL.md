@@ -82,7 +82,7 @@ Export from Figma at 2× display size into `~/Tudotype-media/<slug>/` (outside D
 - Prices carry their currency and what they include; a rule or policy appears only if the owner gave it.
 - A privacy page and a note on the enquiry form (it collects names, emails, dates); a cookie notice only if analytics or embeds that set cookies are added (YouTube in privacy mode; a Google Maps iframe sets cookies).
 - Phone first: tap targets ≥ 24 px, hero text readable over the photo, buttons reachable without scrolling.
-- Then `KIT/bin/check-theme.py`, the editor validity check from `new-site` §6, `KIT/bin/measure-page.js` at desktop and 390 px, and the Ready to launch? list.
+- Then `KIT/bin/check-theme.py`, `KIT/bin/validate-blocks.py` and `KIT/bin/check-pages.py` as in `new-site` §6, `KIT/bin/measure-page.js` at desktop and 390 px, and the Ready to launch? list.
 
 ## 7. Hand over
 

@@ -57,7 +57,7 @@ Settings → TudoPress (builder = the user, guide page), the Site guide from `KI
 
 ## 8. Check
 
-1. `KIT/bin/check-theme.py` → CHECK_OK.
+1. `KIT/bin/check-theme.py` → CHECK_OK, `KIT/bin/validate-blocks.py <site>` → VALID_OK, `KIT/bin/check-pages.py <local address>` → PAGES_OK.
 2. Every template, part, pattern and page parses with no invalid blocks (snippet: `/tudopress:new-site` § 6).
 3. Side by side with Figma: `get_screenshot` of each frame vs the page at the frame's width in the browser pane (`resize_window`). Fix the system first (theme.json, patterns), page-only fixes last.
 4. `KIT/bin/measure-page.js` at desktop and 390 px on every page: contrast failures, sizes, tap targets, empty paragraphs, headings.

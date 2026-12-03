@@ -19,7 +19,9 @@ It packs what building tudotype.com taught about **back offices people can actua
 | `plugin/tudopress-helper/` | The dashboard plugin, the same on every site (below) |
 | `bin/new-site.sh` | One command: a Studio site with the theme renamed, the plugin, sane settings and starter pages |
 | `bin/add-kit.sh` | Copies the renamed theme and the plugin into a site that already exists; activates nothing |
-| `bin/check-theme.py` | Checks a block theme for what breaks or confuses the editor |
+| `bin/check-theme.py` | Checks a block theme's files for what breaks or confuses the editor |
+| `bin/validate-blocks.py` | Loads every template, part, pattern, page and post of a Studio site in its real editor (through Studio's validator) and says which blocks are invalid; changes nothing |
+| `bin/check-pages.py` | Reads the pages a visitor gets: every address answers, no broken internal links, title, language, main landmark, alt text; notes headings, vague links, leftover drafts. Takes a list of addresses, to prove a redesign kept them |
 | `bin/package.sh` | Zips a site's theme and the plugin for upload to WordPress.com |
 | `bin/token-tracker.py` | What a build costs: `start` / `mark "phase"` / `report` sum the tokens of a Claude Code session (and its sub-agents) per phase and model from its own transcripts; prices are passed in, never built in |
 | `bin/contrast.py` | The WCAG contrast of every palette colour on every other, from a theme.json |
@@ -73,7 +75,11 @@ WordPress Studio with its CLI (Studio → Settings → General → Studio CLI fo
 
 ## Tested
 
-2026-10-31 on a fresh Studio site (WordPress 7.1.4, PHP 8.4): every template, part and pattern parses as valid blocks in the editor; page layouts appear in "Choose a pattern" with no core patterns; nested section patterns expand on insert; the simple menu, hidden blocks, Openverse and code-editor switches, the pre-publish checklist, the settings screen, the author-archive redirect and the hidden user list all behave as described. Not yet tested: Studio Sync push to a Personal plan, the plugin on WordPress.com, and the `redesign` skill (written 2026-12-03 from the Studio CLI's own help; `bin/add-kit.sh` was run against a scratch folder only).
+**2026-12-03**, Studio CLI 1.20.0-dev6, WordPress 7.1.5, PHP 8.4, on a throwaway site made by `bin/new-site.sh` with `--lang pt_PT`: the script runs to the end (it had stopped at `studio create`: the CLI no longer takes `--wp auto-update`; the default is now `latest`); `bin/validate-blocks.py` finds all 7 templates, 2 parts, 10 patterns and the pages valid; `bin/check-pages.py` reads the home, About and Contact pages with no failure; a single post, a 404 and a search answer without a PHP error; the dashboard, Settings → TudoPress, Site Health and the new-post screen load as the builder without a PHP error. Both checks were also run against a page broken on purpose (an HTML comment in a group, a Custom HTML image with no alt, a dead link) and failed on it. `bin/add-kit.sh` was run against a scratch folder only.
+
+**2026-10-31**, WordPress 7.1.4, in the browser: page layouts appear in "Choose a pattern" with no core patterns; nested section patterns expand on insert; the simple menu, hidden blocks, Openverse and code-editor switches, the pre-publish checklist, the settings screen, the author-archive redirect and the hidden user list all behave as described.
+
+**Not yet tested:** Studio Sync push to a Personal plan; the plugin on WordPress.com; the `redesign` skill on a real site (written 2026-12-03 from the Studio CLI's own help); wp-admin as a non-builder since October.
 
 ## Public and private
 

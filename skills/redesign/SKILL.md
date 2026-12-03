@@ -84,10 +84,11 @@ Ask before installing TudoPress Helper on someone else's site: a non-technical o
 ## 8. Check
 
 1. `KIT/bin/check-theme.py <theme folder>` → `CHECK_OK` (routes B and C).
-2. No invalid blocks in any template, part, pattern or page: `new-site` §6.
-3. The same screenshots as step 2, into `~/Studio/<slug>/after/`. Look at each pair. Then the five test posts and every kind of page from step 6, at 1440, 1024, 768 and 375.
-4. If Studio's MCP server is registered: `need_for_speed` and `rank_me_up` on the home page and one post, before and after if you can. If Team51's Kosh is installed, run it on the preview link.
-5. Show the owner a Studio preview (`studio preview create`; public to anyone with the link, 7 days) only with the user's go.
+2. `KIT/bin/validate-blocks.py ~/Studio/<slug>` → `VALID_OK`: old posts and pages are checked too, which is where a redesign finds its surprises. A failure in a years-old post is reported to the owner, not rewritten.
+3. `KIT/bin/check-pages.py <local address> --urls ~/Studio/<slug>/before/urls.txt` → `PAGES_OK`: every address the old site had still answers. Then once without `--urls`, for broken links and the notes.
+4. The same screenshots as step 2, into `~/Studio/<slug>/after/`. Look at each pair. Then the five test posts and every kind of page from step 6, at 1440, 1024, 768 and 375.
+5. If Studio's MCP server is registered: `need_for_speed` and `rank_me_up` on the home page and one post, before and after if you can. If Team51's Kosh is installed, run it on the preview link.
+6. Show the owner a Studio preview (`studio preview create`; public to anyone with the link, 7 days) only with the user's go.
 
 ## 9. Go live
 
@@ -100,7 +101,7 @@ Choose with the user:
 
 Before either: a backup of the live site as it is (`studio pull` into a second, untouched Studio site, or the host's own backup), and the old theme left installed.
 
-After: Settings → Permalinks → Save; open every address in `before/urls.txt` on the live site and list any that doesn't answer; look at the home page, one post and the menu on a phone. If something is wrong, Appearance → Themes → activate the old theme, then fix locally.
+After: Settings → Permalinks → Save; `KIT/bin/check-pages.py <live address> --urls ~/Studio/<slug>/before/urls.txt` and list any address that doesn't answer; look at the home page, one post and the menu on a phone. If something is wrong, Appearance → Themes → activate the old theme, then fix locally.
 
 ## 10. Report
 

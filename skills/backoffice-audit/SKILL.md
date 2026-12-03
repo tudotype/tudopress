@@ -15,7 +15,7 @@ The Studio site folder (ask if more than one fits; `studio list`). Find its URL 
 
 1. **Theme markup:** `KIT/bin/check-theme.py <site>/wp-content/themes/<theme>`. Note failures (they break or confuse the editor) and warnings.
 2. **Database overrides:** `studio wp post list --post_type=wp_template,wp_template_part --fields=ID,post_name,post_modified`. Templates edited in the Site Editor win over theme files; list them.
-3. **Block validity** in the browser pane (auto-login: `http://localhost:<port>/studio-auto-login?redirect_to=%2Fwp-admin%2F`): parse templates, parts, patterns and every published page with `wp.blocks.parse` and list blocks with `isValid === false` (snippet in `/tudopress:new-site` step 6).
+3. **Block validity:** `KIT/bin/validate-blocks.py <site>` (it reads; it changes nothing). List what fails, old posts included.
 4. **As the owner.** If the site uses TudoPress Helper, check whether the owner is a builder (Settings → TudoPress); to see their view, use a test Editor account or ask the user to log in as the friend. Never change the friend's password. Walk:
    - Login screen: site icon and name?
    - Dashboard: is the first thing they see a list of their tasks? WordPress news and clutter?

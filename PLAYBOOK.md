@@ -20,7 +20,7 @@ Dated facts were checked on the date given. Prices and plan limits change: check
 3. **Design in `theme.json` only:** palette, fonts, sizes, spacing. Try it with the colour variations. No CSS unless `theme.json` can't say it.
 4. **Pages from patterns:** each page starts from a layout (Home, About, Contact) and grows with sections. Content goes into the **pages**, never into templates or PHP.
 5. **The site guide:** a private page in the friend's words (`docs/site-guide-template.md`).
-6. **Check:** `bin/check-theme.py`, the editor (every template and pattern opens without "invalid content"), four widths (1440, 1024, 768, 375), a second colour variation, a phone on the preview link.
+6. **Check:** `bin/check-theme.py` (the theme's files), `bin/validate-blocks.py` (every template, pattern and page in the real editor), `bin/check-pages.py` (the pages a visitor gets), four widths (1440, 1024, 768, 375), a second colour variation, a phone on the preview link.
 7. **Launch:** `/tudopress:launch`: plan, push, domain, the launch checklist on the dashboard.
 8. **Hand-off:** `/tudopress:handoff`: their account, simple menu on, a 30-minute session where *they* drive.
 
