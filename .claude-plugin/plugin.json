@@ -1,7 +1,7 @@
 {
   "name": "tudopress",
-  "version": "0.6.0",
-  "description": "Start, build, redesign, launch and hand off small WordPress sites for friends with WordPress Studio and WordPress.com, using the TudoPress kit (theme, helper plugin, checks).",
+  "version": "0.7.0",
+  "description": "Build a small WordPress site with WordPress Studio, your own or one for someone else: start, redesign, check, launch on WordPress.com and hand over, with a starter block theme, a dashboard helper plugin and checks.",
   "author": {
     "name": "João Miranda"
   }

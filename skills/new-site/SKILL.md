@@ -1,23 +1,25 @@
 ---
 name: new-site
-description: Starts a WordPress website for a friend or small client with the TudoPress kit, from a short brief to a working local Studio site with their pages, colours and a site guide. Use whenever the user wants to "make a site for <someone>", "spin up a WordPress site", "start a website for my friend's café / studio / shop", "move <someone> to WordPress", or rebuild a friend's existing site (Squarespace, Wix, old WordPress) on WordPress.com. Not for tudotype.com itself.
+description: Starts a small WordPress website with the TudoPress kit, the user's own or one for someone else, from a short brief to a working local WordPress Studio site with its pages, colours and a site guide. Use whenever the user wants to "build my site", "start a WordPress site", "make a site for <someone>", "spin up a WordPress site", "start a website for my friend's café / studio / shop", "move <someone> to WordPress", or replace an old site (Squarespace, Wix, old WordPress) with a new one on WordPress.com. For a site that exists and keeps its content, use `redesign`.
 ---
 
 # New site
 
-Takes a friend's site from brief to a local WordPress Studio site that looks like theirs, with their content in editable pages and a dashboard they can use. Everything stays local and reversible until the user decides to launch (`/tudopress:launch`).
+Takes a site from brief to a local WordPress Studio site that looks like theirs, with their content in editable pages and a dashboard they can use. Everything stays local and reversible until the user decides to launch (`/tudopress:launch`).
 
 The kit lives at `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`) (call it KIT). Read `KIT/PLAYBOOK.md` once per session before building; it holds the rules this skill assumes.
 
 ## 1. Brief
 
+"The owner" below is whoever will run the site. When that is the user, read "ask the owner" as "ask the user", and their own drafts need no DRAFT mark.
+
 Ask only what you can't find. One message, these questions, skip the ones already answered:
 
-1. Whose site, and its name? (→ slug: lowercase, hyphens: `maria-ceramics`)
+1. Whose site (the user's own, or someone else's), and its name? (→ slug: lowercase, hyphens: `maria-ceramics`)
 2. In one sentence: who is it for, and what should a visitor do? (book, buy, call, read, visit)
 3. Which pages? (default: Home, About, Contact, plus News if they'll write)
 4. What do they already have? An existing site URL, texts (Instagram, menus, flyers), photos, a logo, colours.
-5. Language and time zone? (default Portuguese/Lisbon if unsaid and they're in Portugal; ask otherwise)
+5. Language and time zone? (ask; don't guess from the user's own)
 6. Who will edit it, and how comfortable are they with computers?
 
 Write the answers to `~/Studio/<slug>/BRIEF.md` after the site exists (step 2). It's not in `wp-content`, so it never reaches a preview or WordPress.com.
@@ -44,14 +46,14 @@ cd ~/Studio/<slug> && studio wp eval '$o = get_option("tudopress"); $o["builder_
 **A `DESIGN.md` exists** (from Team51's `sp-site-design-harness`, Claude Design, or written by hand)? It is the brief for this step: map its colours onto the palette slugs below (say which token became which slug, and which were left out), its type scale onto `settings.typography.fontSizes`, its spacing onto `settings.spacing.spacingSizes`, its widths onto `settings.layout`. Read its `decisions.md` too, if there is one, for pages and behaviour the mock didn't show. What `theme.json` can't express goes in the report, not silently into CSS. The contrast checks below still apply: a design document can be wrong.
 
 Edit `~/Studio/<slug>/wp-content/themes/<slug>/theme.json`:
-- **Palette:** keep the slugs (`base`, `contrast`, `accent-1` … `accent-6`); change the values from the friend's logo or photos. Check contrast: `contrast` on `base` ≥ 7:1, `accent-4` (muted text) on `base` ≥ 4.5:1, button text on its background ≥ 4.5:1. Update the colour variations in `styles/colors/` so each still makes sense, or remove the ones that don't (ask first: 🔴 path).
-- **Type:** system fonts unless the friend has a brand font with a web licence. Google fonts: tell the user the friend can add them in Styles → Typography (Font Library), or bundle WOFF2 files under `assets/fonts/` with `fontFace` in theme.json. Never commercial fonts without a web licence.
+- **Palette:** keep the slugs (`base`, `contrast`, `accent-1` … `accent-6`); change the values from the owner's logo or photos. Check contrast: `contrast` on `base` ≥ 7:1, `accent-4` (muted text) on `base` ≥ 4.5:1, button text on its background ≥ 4.5:1. Update the colour variations in `styles/colors/` so each still makes sense, or remove the ones that don't (ask first: 🔴 path).
+- **Type:** system fonts unless the owner has a brand font with a web licence. Google fonts: tell the user the owner can add them in Styles → Typography (Font Library), or bundle WOFF2 files under `assets/fonts/` with `fontFace` in theme.json. Never commercial fonts without a web licence.
 - **Layout widths, spacing, radius** to taste.
 - CSS only for what theme.json can't say, in `style.css`, each rule with a comment saying why.
 
 ## 4. Pages
 
-- Open each starter page in the editor and choose its layout ("Choose a pattern" appears for a new, empty page). Writing content with WP-CLI instead: a pattern reference (`<!-- wp:pattern {"slug":"<slug>/page-home"} /-->`) renders on the front end, but save **expanded block markup** for real content (copy from the pattern files, replacing the PHP strings), so the page holds the blocks the friend will edit.
+- Open each starter page in the editor and choose its layout ("Choose a pattern" appears for a new, empty page). Writing content with WP-CLI instead: a pattern reference (`<!-- wp:pattern {"slug":"<slug>/page-home"} /-->`) renders on the front end, but save **expanded block markup** for real content (copy from the pattern files, replacing the PHP strings), so the page holds the blocks the owner will edit.
 - **Their words.** Use texts they gave you. Anything you write is a draft: start it with "DRAFT:" or list it in BRIEF.md under "Copy to approve".
 - **Their photos** into the media library (`studio wp media import <file> --title=… --alt=…`), resized to ≤ 2400 px on the long side. Always set alt text. No third-party images without written rights.
 - Rewrite the theme's pattern strings into the site's language (`patterns/*.php`), keeping `esc_html_e( '…', '<slug>' )`.
@@ -60,7 +62,7 @@ Edit `~/Studio/<slug>/wp-content/themes/<slug>/theme.json`:
 
 ## 5. Site guide
 
-Fill `KIT/docs/site-guide-template.md` for this site, in the friend's language, and put it into the private Site guide page as blocks. Add their site-specific tasks. If the site has a custom post type, add it to the Start here panel with the `hwh_start_tasks` filter in the theme's `functions.php`.
+Fill `KIT/docs/site-guide-template.md` for this site, in the owner's language, and put it into the private Site guide page as blocks. Add their site-specific tasks. If the site has a custom post type, add it to the Start here panel with the `hwh_start_tasks` filter in the theme's `functions.php`.
 
 ## 6. Check
 
@@ -72,10 +74,10 @@ Fill `KIT/docs/site-guide-template.md` for this site, in the friend's language, 
 
 ## 7. Report
 
-End with: the local URL, what's built, a numbered list of what the user or the friend must supply or approve (copy marked DRAFT, photos, logo, rights), and the launch checklist's open items. Offer `/tudopress:launch` when they're ready, or a Studio preview link (`studio preview create` from the site folder) to show the friend on a phone; previews are public to anyone with the link and expire after 7 days.
+End with: the local URL, what's built, a numbered list of what the user or the owner must supply or approve (copy marked DRAFT, photos, logo, rights), and the launch checklist's open items. Offer `/tudopress:launch` when they're ready, or a Studio preview link (`studio preview create` from the site folder) to show the owner on a phone; previews are public to anyone with the link and expire after 7 days.
 
 ## Rules
 
 - Never touch an existing Studio site except the one you just made. Never delete without listing paths as 🔴 and asking.
 - Nothing goes online (preview, push) without the user's go.
-- Don't copy the friend's private documents into `wp-content`.
+- Don't copy the owner's private documents into `wp-content`.

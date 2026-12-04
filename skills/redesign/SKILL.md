@@ -1,6 +1,6 @@
 ---
 name: redesign
-description: Redesigns a WordPress site that already exists and has content (a colleague's blog, a friend's old site), working on a local WordPress Studio copy and putting the new design live without losing posts, addresses, subscribers or anything the owner changed meanwhile. Use when the user wants to "redesign <someone>'s site", "give my blog a new look", "refresh an existing WordPress site", "pull the site into Studio and restyle it", or has a design (HTML directions, a DESIGN.md, Figma) to apply to a site that is already online. For a site that doesn't exist yet use `new-site`.
+description: Redesigns a WordPress site that already exists and has content (a colleague's blog, someone's old site), working on a local WordPress Studio copy and putting the new design live without losing posts, addresses, subscribers or anything the owner changed meanwhile. Use when the user wants to "redesign <someone>'s site", "give my blog a new look", "refresh an existing WordPress site", "pull the site into Studio and restyle it", or has a design (HTML directions, a DESIGN.md, Figma) to apply to a site that is already online. For a site that doesn't exist yet use `new-site`.
 ---
 
 # Redesign

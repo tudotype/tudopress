@@ -1,6 +1,6 @@
 # Site guide template
 
-The private "Site guide" page each friend gets. Write it **in their language and their words**, for this site only, then paste it into the page (Pages → Site guide, status Private). Keep it under two screens. Replace everything in angle brackets; delete what doesn't apply.
+The private "Site guide" page each owner gets. Write it **in their language and their words**, for this site only, then paste it into the page (Pages → Site guide, status Private). Keep it under two screens. Replace everything in angle brackets; delete what doesn't apply.
 
 ---
 

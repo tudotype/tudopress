@@ -1,6 +1,6 @@
 # The back office, for humans
 
-The people who run a friend's site aren't developers and won't read documentation. They open the dashboard once a month to change the opening hours. Everything here is about that moment.
+The people who run a small site usually aren't developers and won't read documentation. They open the dashboard once a month to change the opening hours. Everything here is about that moment.
 
 The **TudoPress Helper** plugin does the parts marked ⚙️. The rest is how you build.
 
@@ -17,7 +17,7 @@ The **TudoPress Helper** plugin does the parts marked ⚙️. The rest is how yo
 
 ### Getting in
 - [ ] ⚙️ The login screen shows the site's icon and name.
-- [ ] The friend has their own account (never a shared login), with their real first name: the dashboard greets them by it.
+- [ ] The owner has their own account (never a shared login), with their real first name: the dashboard greets them by it.
 - [ ] Their role: **Administrator** if they own the WordPress.com site (they do: see the playbook), **Editor** for anyone else who only writes.
 
 ### The dashboard
@@ -39,25 +39,25 @@ The **TudoPress Helper** plugin does the parts marked ⚙️. The rest is how yo
 - [ ] ⚙️ The code editor is off for them (Options → Code editor), so nobody pastes broken HTML by accident.
 - [ ] ⚙️ "Before you publish" lists alt text, heading jumps, vague links, missing featured image and excerpt, each with "Show me".
 - [ ] Every group in templates, parts and patterns has a name, so List View reads "Hero › Buttons", not "Group › Group".
-- [ ] Sections that must keep their layout can be locked to content only (`"templateLock":"contentOnly"` on the section's group): text and images editable, structure not. Use it sparingly; the friend can still "Modify" it.
+- [ ] Sections that must keep their layout can be locked to content only (`"templateLock":"contentOnly"` on the section's group): text and images editable, structure not. Use it sparingly; the owner can still "Modify" it.
 - [ ] Shared bits (address, opening hours, a footer call to action) are **synced patterns** (Patterns → Create → Synced), edited once.
-- [ ] Nothing a visitor reads lives in PHP. If the friend can see it, they can edit it in the editor or in a field.
+- [ ] Nothing a visitor reads lives in PHP. If the owner can see it, they can edit it in the editor or in a field.
 
 ### Custom fields (when a site needs them)
 - [ ] One box per subject ("Recipe details"), in the sidebar when short, under the content when long.
 - [ ] ⚙️ Every field built with `hwh_field()`: a label, a help tip (where it shows, what empty means), an example as placeholder.
 - [ ] Checkboxes named after the effect ("Show on the home page").
-- [ ] Lists of things the friend orders (photos, team members) are reorderable by drag, not by typing numbers.
+- [ ] Lists of things the owner orders (photos, team members) are reorderable by drag, not by typing numbers.
 - [ ] The raw "Custom Fields" box is removed (`remove_post_type_support( $type, 'custom-fields' )` when you register fields yourself).
 - [ ] Every field is registered with `register_post_meta()` and `show_in_rest`, so it works in the block editor and in Block Bindings.
 
 ### Settings
 - [ ] ⚙️ Settings → TudoPress: who to ask, the site guide, and every helper as a checkbox with an explanation.
-- [ ] Site-wide texts that don't belong to a page (shipping details, a banner message) go in one settings screen with help tips, or in a synced pattern. Never in the Customizer of a block theme: friends can't find it.
+- [ ] Site-wide texts that don't belong to a page (shipping details, a banner message) go in one settings screen with help tips, or in a synced pattern. Never in the Customizer of a block theme: owners can't find it.
 
 ### Help
-- [ ] ⚙️ A private **Site guide** page, linked from the toolbar and the dashboard, written from `docs/site-guide-template.md` in the friend's language.
-- [ ] A 30-minute hand-off where the friend drives and you watch. Write down every place they hesitate; fix the dashboard, not the friend.
+- [ ] ⚙️ A private **Site guide** page, linked from the toolbar and the dashboard, written from `docs/site-guide-template.md` in the owner's language.
+- [ ] A 30-minute hand-off where the owner drives and you watch. Write down every place they hesitate; fix the dashboard, not the owner.
 
 ## What was learnt the hard way on tudotype.com
 

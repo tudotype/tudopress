@@ -73,7 +73,7 @@ Each section is native blocks, named groups, presets only; order is the owner's 
 
 ## 5. Photos
 
-Export from Figma at 2× display size into `~/Tudotype-media/<slug>/` (outside Dropbox), WebP or JPEG ≤ 2400 px, import with real alt text (what a guest sees, in the site's language). Photographers' and platform photos: ask whose they are before publishing; list credits in BRIEF.md. People in photos: the owner's consent.
+Export from Figma at 2× display size into `~/site-media/<slug>/` (outside any synced folder such as Dropbox or iCloud), WebP or JPEG ≤ 2400 px, import with real alt text (what a guest sees, in the site's language). Photographers' and platform photos: ask whose they are before publishing; list credits in BRIEF.md. People in photos: the owner's consent.
 
 ## 6. Checks specific to rentals
 
