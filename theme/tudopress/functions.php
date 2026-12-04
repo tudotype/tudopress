@@ -3,7 +3,7 @@
  * TudoPress theme functions.
  *
  * The theme stays small on purpose: design lives in theme.json, content lives in pages,
- * and everything about the dashboard lives in the helper plugin, so a friend can
+ * and everything about the dashboard lives in the helper plugin, so an owner can
  * change theme later without losing their admin tools.
  *
  * @package TudoPress

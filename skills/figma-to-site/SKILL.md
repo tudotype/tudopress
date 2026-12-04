@@ -1,11 +1,11 @@
 ---
 name: figma-to-site
-description: Builds a friend's or client's WordPress site in WordPress Studio from Figma pages that already hold the content and most images (artists, studios, small practices), to about 80–90 % done, so the owner can take over and publish it on WordPress.com. Use when the user shares Figma links for a site to build ("build <name>'s site from this Figma", "turn these Figma pages into the WordPress site", "the artist's pages are in Figma"). Uses the TudoPress kit; for faithful rebuilds of an existing live site use Team51's html-to-block-theme instead.
+description: Builds a WordPress site in WordPress Studio from Figma pages that already hold the content and most images (artists, studios, small practices), to about 80–90 % done, so the owner can finish and publish it on WordPress.com. Use when the user shares Figma links for a site to build ("build <name>'s site from this Figma", "turn these Figma pages into the WordPress site", "build my site from my Figma file").
 ---
 
 # Figma to site
 
-KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. Read `KIT/PLAYBOOK.md` and `KIT/docs/design-basics.md` first. If the private skill `/tudotype:design-review` is installed, use it in "set the rules" mode at step 3 and in review mode at step 8; otherwise apply `design-basics.md`.
+KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). Read `KIT/PLAYBOOK.md` and `KIT/docs/design-basics.md` first. If the user has a design-review skill of their own installed (any skill named `design-review`), use it to set the rules at step 3 and to review at step 8; otherwise apply `design-basics.md`.
 
 "80–90 % done" means: every page built from Figma with real text and images, the design system in `theme.json`, menus, the owner's dashboard set up, checks passing. What's left for the owner: final copy tweaks, missing images, their account, plan, domain and the publish button.
 
@@ -38,7 +38,7 @@ Then theme.json from step 3; style variations removed or adapted (ask before del
 
 ## 5. Images
 
-- Export from Figma at 2× the largest display size (`download_assets` or `get_screenshot` per node), into a work folder **outside** the site and outside Dropbox (`~/Tudotype-media/<slug>/figma/` or the scratchpad).
+- Export from Figma at 2× the largest display size (`download_assets` or `get_screenshot` per node), into a work folder **outside** the site and outside any synced folder such as Dropbox or iCloud (`~/site-media/<slug>/figma/` or the scratchpad).
 - Convert to WebP or JPEG, ≤ 2400 px long side, sensible quality; keep originals.
 - Import: `studio wp media import <file> --title="…" --alt="…"`. Every meaningful image gets alt text (what it shows; for artworks: title, year, medium if known — ask the owner for missing ones and mark them "ALT TO CONFIRM"). Decorative shapes: empty alt.
 - Artworks are the owner's; photos of exhibitions may belong to photographers: list credits to confirm in BRIEF.md.
@@ -57,7 +57,7 @@ Settings → TudoPress (builder = the user, guide page), the Site guide from `KI
 
 ## 8. Check
 
-1. `KIT/bin/check-theme.py` → CHECK_OK.
+1. `KIT/bin/check-theme.py` → CHECK_OK, `KIT/bin/validate-blocks.py <site>` → VALID_OK, `KIT/bin/check-pages.py <local address>` → PAGES_OK.
 2. Every template, part, pattern and page parses with no invalid blocks (snippet: `/tudopress:new-site` § 6).
 3. Side by side with Figma: `get_screenshot` of each frame vs the page at the frame's width in the browser pane (`resize_window`). Fix the system first (theme.json, patterns), page-only fixes last.
 4. `KIT/bin/measure-page.js` at desktop and 390 px on every page: contrast failures, sizes, tap targets, empty paragraphs, headings.

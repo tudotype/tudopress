@@ -7,7 +7,7 @@ description: Spins up a WordPress website for a holiday rental (a house, apartme
 
 A one-property (or few-unit) rental site: a page that makes a guest trust the place and sends them to book, with the facts, the photos and the booking links in one place the owner can edit. Local and reversible until `/tudopress:launch`.
 
-KIT = `${TUDOPRESS_KIT:-~/Documents/Github-Repository/tudopress}`. Read `KIT/PLAYBOOK.md` and `KIT/docs/rental-themes.md` first. The steps below add the rental specifics; the mechanics (Studio site, images, checks, hand-over) are those of `/tudopress:new-site` and `/tudopress:figma-to-site`: follow them, don't repeat them.
+KIT = `$TUDOPRESS_KIT` when it is set, otherwise the folder this plugin was installed in (two levels above this file: the one that holds `PLAYBOOK.md`). Read `KIT/PLAYBOOK.md` and `KIT/docs/rental-themes.md` first. The steps below add the rental specifics; the mechanics (Studio site, images, checks, hand-over) are those of `/tudopress:new-site` and `/tudopress:figma-to-site`: follow them, don't repeat them.
 
 ## 1. Brief (one message, skip what's known)
 
@@ -73,7 +73,7 @@ Each section is native blocks, named groups, presets only; order is the owner's 
 
 ## 5. Photos
 
-Export from Figma at 2× display size into `~/Tudotype-media/<slug>/` (outside Dropbox), WebP or JPEG ≤ 2400 px, import with real alt text (what a guest sees, in the site's language). Photographers' and platform photos: ask whose they are before publishing; list credits in BRIEF.md. People in photos: the owner's consent.
+Export from Figma at 2× display size into `~/site-media/<slug>/` (outside any synced folder such as Dropbox or iCloud), WebP or JPEG ≤ 2400 px, import with real alt text (what a guest sees, in the site's language). Photographers' and platform photos: ask whose they are before publishing; list credits in BRIEF.md. People in photos: the owner's consent.
 
 ## 6. Checks specific to rentals
 
@@ -82,7 +82,7 @@ Export from Figma at 2× display size into `~/Tudotype-media/<slug>/` (outside D
 - Prices carry their currency and what they include; a rule or policy appears only if the owner gave it.
 - A privacy page and a note on the enquiry form (it collects names, emails, dates); a cookie notice only if analytics or embeds that set cookies are added (YouTube in privacy mode; a Google Maps iframe sets cookies).
 - Phone first: tap targets ≥ 24 px, hero text readable over the photo, buttons reachable without scrolling.
-- Then `KIT/bin/check-theme.py`, the editor validity check from `new-site` §6, `KIT/bin/measure-page.js` at desktop and 390 px, and the Ready to launch? list.
+- Then `KIT/bin/check-theme.py`, `KIT/bin/validate-blocks.py` and `KIT/bin/check-pages.py` as in `new-site` §6, `KIT/bin/measure-page.js` at desktop and 390 px, and the Ready to launch? list.
 
 ## 7. Hand over
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Makes a new local WordPress site for a friend, with the starter theme (renamed for
+# Makes a new local WordPress site with the starter theme (renamed for
 # them) and the TudoPress Helper plugin, and the settings most small sites want.
 #
 #   bin/new-site.sh <slug> "<Site name>" [--lang pt_PT] [--tz Europe/Lisbon] [--wp 7.1]
+#
+# Without --lang the site is in English; without --tz it keeps WordPress's own (UTC).
 #
 # Creates ~/Studio/<slug> as a WordPress Studio site. It refuses a slug that already
 # exists: it never touches an existing site.
@@ -13,7 +15,7 @@ USAGE='usage: new-site.sh <slug> "<Site name>" [--lang xx_XX] [--tz Area/City] [
 SLUG="${1:?$USAGE}"
 NAME="${2:?$USAGE}"
 shift 2
-LANG_CODE=""; TZ_NAME="Europe/Lisbon"; WP_VERSION="auto-update"
+LANG_CODE=""; TZ_NAME=""; WP_VERSION="latest"
 while [ $# -gt 0 ]; do
 	case "$1" in
 		--lang) LANG_CODE="$2"; shift 2 ;;
@@ -55,7 +57,7 @@ wp plugin activate tudopress-helper
 wp eval '$o = get_option( "tudopress", array() ); $u = get_userdata( 1 ); $o["builders"] = array( 1 ); if ( empty( $o["builder_name"] ) ) { $o["builder_name"] = $u->display_name; } update_option( "tudopress", $o );'
 
 echo "→ Settings most small sites want"
-wp option update timezone_string "$TZ_NAME"
+[ -n "$TZ_NAME" ] && wp option update timezone_string "$TZ_NAME"
 wp option update date_format "j F Y"
 wp option update permalink_structure "/%postname%/"
 wp option update default_comment_status closed

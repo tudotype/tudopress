@@ -4,13 +4,13 @@
     "name": "João Miranda"
   },
   "metadata": {
-    "description": "A starter kit for building WordPress sites for friends: a block theme, a dashboard helper plugin and Claude Code skills."
+    "description": "A starter kit for building small WordPress sites: a block theme, a dashboard helper plugin and Claude Code skills."
   },
   "plugins": [
     {
       "name": "tudopress",
-      "source": "./plugins/tudopress",
-      "description": "Start, build, launch and hand off small WordPress sites for friends with WordPress Studio and WordPress.com."
+      "source": "./",
+      "description": "Build a small WordPress site with WordPress Studio, your own or one for someone else: start, redesign, check, launch and hand over."
     }
   ]
 }

@@ -1,0 +1,24 @@
+name: Check
+on:
+  push:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.0'
+      - name: The starter theme passes its own check
+        run: python3 bin/check-theme.py theme/tudopress | tee /dev/stderr | grep -q CHECK_OK
+      - name: PHP parses
+        run: find plugin theme -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Python scripts compile
+        run: python3 -m py_compile bin/*.py
+      - name: Shell scripts parse
+        run: for f in bin/*.sh; do bash -n "$f"; done
+      - name: JSON parses
+        run: find . -name '*.json' -not -path './.git/*' -print0 | xargs -0 -n1 python3 -m json.tool > /dev/null
+      - name: No machine-specific paths
+        run: "! grep -rn --exclude-dir=.git --exclude=check.yml -E '/Users/|Documents/Github-Repository/tudopress' ."

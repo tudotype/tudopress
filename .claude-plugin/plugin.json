@@ -1,0 +1,8 @@
+{
+  "name": "tudopress",
+  "version": "0.7.0",
+  "description": "Build a small WordPress site with WordPress Studio, your own or one for someone else: start, redesign, check, launch on WordPress.com and hand over, with a starter block theme, a dashboard helper plugin and checks.",
+  "author": {
+    "name": "João Miranda"
+  }
+}
